@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>브랜드 아이덴티티 &amp; 진료철학 | 원앤온리 성형외과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}@keyframes pageIn{from{opacity:0}to{opacity:1}}
+body{opacity:0;animation:pageIn .5s ease .05s forwards;font-family:'Noto Sans KR',sans-serif;font-weight:300;background:#FDFAF5;color:#261810;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+
+/* ── 브랜드 컬러: 샴페인 골드 & 딥 네이비 ── */
+:root{
+  --c0:#FDFAF5;
+  --c1:#F7F2EA;
+  --c2:#EDE3D4;
+  --c3:#C8B99E;
+  --c4:#8B7355;
+  --c5:#5C3D28;
+  --c6:#3D2B1F;
+  --gold:#C9A86C;
+  --gold-lt:#E8D4A8;
+  --gold-pale:#F7F0E0;
+  --tx1:#261810;
+  --tx2:#6B5240;
+  --tx3:#A08870;
+}
+
+/* ── SCROLL REVEAL ── */
+[data-sr]{opacity:0;transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+[data-sr="up"]{transform:translateY(50px)}
+[data-sr="left"]{transform:translateX(-50px)}
+[data-sr="right"]{transform:translateX(50px)}
+[data-sr="scale"]{transform:scale(.94)}
+[data-sr].in{opacity:1!important;transform:none!important}
+[data-delay="1"]{transition-delay:.1s}[data-delay="2"]{transition-delay:.22s}
+[data-delay="3"]{transition-delay:.34s}[data-delay="4"]{transition-delay:.46s}
+[data-delay="5"]{transition-delay:.58s}[data-delay="6"]{transition-delay:.7s}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:rgba(248,246,242,.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(201,168,108,.2);transition:padding .4s}
+.nav-ham{display:flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;padding:4px;background:none;border:none;cursor:pointer}
+.nav-ham span{display:block;height:1.5px;width:100%;background:var(--tx1);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s,width .3s}
+.nav-ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-ham.open span:nth-child(2){opacity:0;width:0}
+.nav-ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;letter-spacing:.26em;color:var(--tx1);position:absolute;left:50%;transform:translateX(-50%)}
+.nav-logo span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-tel{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.06em;color:var(--tx2)}
+.nav-cta{font-size:11px;letter-spacing:.2em;color:#fff;background:var(--c4);padding:10px 22px;transition:background .3s}
+.nav-cta:hover{background:var(--c6)}
+
+/* ── DRAWER ── */
+#drawer-overlay{position:fixed;inset:0;background:rgba(61,43,31,.55);z-index:1000;opacity:0;pointer-events:none;transition:opacity .4s}
+#drawer-overlay.on{opacity:1;pointer-events:all}
+#drawer{position:fixed;top:0;left:-110%;width:340px;height:100vh;background:#fff;z-index:1001;display:flex;flex-direction:column;overflow:hidden;transition:left .48s cubic-bezier(.22,1,.36,1);box-shadow:6px 0 50px rgba(0,0,0,.18)}
+#drawer.on{left:0}
+.dr-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #f0ebe3;flex-shrink:0}
+.dr-logo{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.24em;color:var(--tx1)}
+.dr-logo span{color:var(--gold)}
+.dr-close{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;border-radius:2px;transition:background .3s}
+.dr-close:hover{background:#f5f0ea}
+.dr-close svg{width:17px;height:17px;stroke:var(--tx3);fill:none;stroke-width:1.6;stroke-linecap:round}
+.dr-body{flex:1;overflow-y:auto}
+.dr-item{border-bottom:1px solid #f0ebe3}
+.dr-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;padding:19px 24px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:400;color:var(--tx1);cursor:pointer;text-align:left;background:none;border:none;transition:color .25s,background .25s}
+.dr-trigger:hover,.dr-item.open .dr-trigger{color:var(--c4);background:#faf7f2}
+.dr-chevron{flex-shrink:0;width:20px;height:20px;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.dr-chevron svg{width:20px;height:20px;stroke:#aaa;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dr-item.open .dr-chevron{transform:rotate(180deg)}
+.dr-sub{max-height:0;overflow:hidden;background:#faf8f5;transition:max-height .42s cubic-bezier(.22,1,.36,1)}
+.dr-item.open .dr-sub{max-height:500px}
+.dr-sub a{display:block;padding:13px 24px 13px 38px;font-size:13px;letter-spacing:.05em;color:var(--tx2);border-bottom:1px solid rgba(230,230,240,.8);transition:color .25s,padding-left .25s,background .25s}
+.dr-sub a:last-child{border-bottom:none}
+.dr-sub a:hover,.dr-sub a.active{color:var(--gold);background:rgba(201,168,108,.07);padding-left:46px}
+.dr-footer{padding:24px;border-top:1px solid #f0ebe3;flex-shrink:0;background:#f8f6f2}
+.dr-tel{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--tx1);margin-bottom:14px;letter-spacing:.05em;display:block}
+.dr-btns{display:flex;gap:10px}
+.dr-btn{flex:1;text-align:center;padding:12px 8px;font-size:11px;letter-spacing:.18em;transition:all .3s;display:block}
+.dr-btn-kk{background:#FEE500;color:#3C1E1E}
+.dr-btn-nv{background:var(--c4);color:#fff}.dr-btn-nv:hover{background:var(--c6)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{padding:90px 60px 0;background:var(--c0)}
+.breadcrumb-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;color:var(--tx3)}
+.breadcrumb a:hover{color:var(--c5)}.breadcrumb-sep{color:var(--c2)}
+
+/* ── HERO BANNER ── */
+.phil-hero{background:var(--c6);position:relative;overflow:hidden;padding:80px 60px 100px}
+.phil-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,168,108,.12) 0%,transparent 65%)}
+.phil-hero::after{content:'ONE & ONLY';position:absolute;right:-20px;bottom:-40px;font-family:'Cormorant Garamond',serif;font-size:180px;font-weight:300;font-style:italic;color:rgba(201,168,108,.04);pointer-events:none;white-space:nowrap;line-height:1}
+.phil-hero-inner{max-width:1400px;margin:0 auto;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.52em;color:var(--gold);margin-bottom:28px}
+.hero-tag::before{content:'';display:block;width:36px;height:1px;background:var(--gold)}
+.phil-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.2vw,26px);font-weight:300;letter-spacing:.22em;color:rgba(255,255,255,.5);margin-bottom:16px}
+.phil-hero .slogan{font-family:'Noto Serif KR',serif;font-size:clamp(22px,3.2vw,46px);font-weight:300;line-height:1.55;color:#fff;margin-bottom:32px}
+.phil-hero .slogan em{font-style:italic;font-family:'Cormorant Garamond',serif;color:var(--gold-lt);font-size:1.18em}
+.keyword-row{display:flex;gap:12px;flex-wrap:wrap}
+.keyword{display:inline-flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.32em;color:rgba(201,168,108,.7);border:1px solid rgba(201,168,108,.25);padding:8px 20px}
+.keyword::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.6}
+
+/* ── STORY CARDS ── */
+.stories-section{padding:100px 60px;background:var(--c0)}
+.stories-inner{max-width:1400px;margin:0 auto}
+.stories-header{text-align:center;margin-bottom:72px}
+.stories-header .eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.52em;color:var(--gold);margin-bottom:16px}
+.stories-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,48px);font-weight:300;color:var(--tx1);line-height:1.2}
+.stories-header h2 em{font-style:italic;color:var(--c5)}
+
+.story-card{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:4px;overflow:hidden;min-height:480px}
+.story-card:nth-child(even){direction:rtl}
+.story-card:nth-child(even) > *{direction:ltr}
+.story-visual{position:relative;overflow:hidden;min-height:420px}
+.story-visual-bg{position:absolute;inset:0}
+.story-card:nth-child(1) .story-visual-bg{background:linear-gradient(135deg,var(--c6) 0%,var(--c5) 60%,var(--c4) 100%)}
+.story-card:nth-child(2) .story-visual-bg{background:linear-gradient(135deg,#3D2B1F 0%,#5C3D28 50%,#3D2B1F 100%)}
+.story-card:nth-child(3) .story-visual-bg{background:linear-gradient(135deg,var(--c5) 0%,#3D2B1F 60%,var(--c5) 100%)}
+.story-visual-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 40%,rgba(201,168,108,.18) 0%,transparent 60%)}
+.story-visual-num{position:absolute;bottom:30px;right:32px;font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:300;font-style:italic;color:rgba(201,168,108,.08);line-height:1}
+.story-visual-tag{position:absolute;top:36px;left:36px;font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.45em;color:var(--gold-lt);opacity:.65;display:flex;align-items:center;gap:10px}
+.story-visual-tag::before{content:'';display:block;width:22px;height:1px;background:var(--gold-lt);opacity:.5}
+.story-visual-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:1px solid rgba(201,168,108,.2);display:flex;align-items:center;justify-content:center}
+.story-visual-icon svg{width:38px;height:38px;stroke:rgba(201,168,108,.45);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+
+.story-content{background:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.story-content .s-tag{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.45em;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.story-content .s-tag::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.story-content h3{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.2vw,32px);font-weight:300;line-height:1.3;color:var(--c6);margin-bottom:28px}
+.story-content h3 em{font-style:italic;color:var(--c5)}
+.story-quote{font-family:'Noto Serif KR',serif;font-size:14px;font-weight:300;line-height:2.5;color:var(--tx2);margin-bottom:28px;position:relative;padding-left:18px}
+.story-quote::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,108,.2))}
+.story-keyword{display:flex;flex-wrap:wrap;gap:8px}
+.sk{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.28em;color:var(--c5);border:1px solid rgba(92,61,40,.18);padding:6px 16px;background:rgba(61,43,31,.03)}
+
+/* ── VALUES GRID ── */
+.values-section{padding:100px 60px;background:var(--c6);position:relative;overflow:hidden}
+.values-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(201,168,108,.08) 0%,transparent 55%)}
+.values-inner{max-width:1400px;margin:0 auto;position:relative;z-index:1}
+.values-header{margin-bottom:64px}
+.values-header .eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.52em;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.values-header .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold)}
+.values-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,48px);font-weight:300;color:#fff;line-height:1.2}
+.values-header h2 em{font-style:italic;color:var(--gold-lt)}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.val-card{background:rgba(255,255,255,.035);padding:48px 36px;border:1px solid rgba(201,168,108,.08);position:relative;overflow:hidden;transition:background .4s,border-color .4s,transform .4s}
+.val-card:hover{background:rgba(201,168,108,.07);border-color:rgba(201,168,108,.22);transform:translateY(-6px)}
+.val-card::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:linear-gradient(to right,var(--gold),rgba(201,168,108,.3));transition:width .5s cubic-bezier(.22,1,.36,1)}
+.val-card:hover::after{width:100%}
+.val-num{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;font-style:italic;color:rgba(201,168,108,.12);line-height:1;margin-bottom:20px;transition:color .4s}
+.val-card:hover .val-num{color:rgba(201,168,108,.22)}
+.val-icon{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,168,108,.2);display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:border-color .4s,background .4s}
+.val-card:hover .val-icon{border-color:rgba(201,168,108,.5);background:rgba(201,168,108,.1)}
+.val-icon svg{width:22px;height:22px;stroke:rgba(201,168,108,.5);fill:none;stroke-width:1.3;transition:stroke .4s}
+.val-card:hover .val-icon svg{stroke:var(--gold)}
+.val-card h3{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:400;color:rgba(255,255,255,.82);margin-bottom:12px;transition:color .4s}
+.val-card p{font-size:12.5px;line-height:1.98;color:rgba(255,255,255,.42);transition:color .4s}
+.val-card:hover h3{color:#fff}
+.val-card:hover p{color:rgba(255,255,255,.62)}
+
+/* ── DOCTOR QUOTE ── */
+.quote-section{padding:100px 60px;background:var(--c1);position:relative;overflow:hidden}
+.quote-section::before{content:'C';position:absolute;left:-10px;top:-20px;font-family:'Cormorant Garamond',serif;font-size:320px;font-weight:300;color:rgba(201,168,108,.07);line-height:1;pointer-events:none}
+.quote-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.q-eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.52em;color:var(--gold);margin-bottom:40px;display:flex;align-items:center;justify-content:center;gap:20px}
+.q-eyebrow::before,.q-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--gold);opacity:.5}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,42px);font-style:italic;font-weight:300;line-height:1.6;color:var(--c6);margin-bottom:20px}
+.q-text em{color:var(--c5)}
+.q-divider{width:48px;height:1px;background:var(--gold);margin:28px auto}
+.q-sub{font-family:'Noto Serif KR',serif;font-size:14px;font-weight:300;line-height:2.2;color:var(--tx2);margin-bottom:16px}
+.q-sign{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.35em;color:var(--tx3)}
+
+/* ── IDENTITY 수치 ── */
+.identity-section{padding:80px 60px;background:#fff}
+.identity-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--c2)}
+.id-item{padding:48px 28px;text-align:center;border-right:1px solid var(--c2);position:relative;overflow:hidden;transition:background .4s}
+.id-item:last-child{border-right:none}
+.id-item:hover{background:var(--c0)}
+.id-item::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--gold);transform:translateX(-50%);transition:width .5s}
+.id-item:hover::after{width:60%}
+.id-val{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,68px);font-weight:300;color:var(--c6);line-height:1;margin-bottom:6px}
+.id-val sup{font-size:.4em;vertical-align:super}
+.id-unit{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.38em;color:var(--gold);margin-bottom:12px;display:block}
+.id-desc{font-family:'Noto Serif KR',serif;font-size:12.5px;color:var(--tx3);line-height:1.9}
+
+/* ── CTA ── */
+.cta-section{padding:100px 60px;background:var(--c5);position:relative;overflow:hidden;text-align:center}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,108,.1),transparent 60%)}
+.cta-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
+.cta-eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.52em;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:16px}
+.cta-eyebrow::before,.cta-eyebrow::after{content:'';display:block;width:30px;height:1px;background:var(--gold);opacity:.5}
+.cta-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,44px);font-weight:300;color:#fff;line-height:1.35;margin-bottom:16px}
+.cta-section h2 em{font-style:italic;color:var(--gold-lt)}
+.cta-section p{font-size:13px;letter-spacing:.15em;color:rgba(255,255,255,.45);margin-bottom:44px}
+.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-btn-f{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.28em;color:#fff;background:var(--c4);padding:17px 48px;display:inline-block;transition:background .3s,transform .3s}
+.cta-btn-f:hover{background:var(--c6);transform:translateY(-2px)}
+.cta-btn-o{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:rgba(255,255,255,.8);border:1px solid rgba(201,168,108,.35);padding:17px 40px;display:inline-block;transition:all .3s}
+.cta-btn-o:hover{border-color:var(--gold);color:#fff;background:rgba(201,168,108,.08)}
+
+/* ── FOOTER ── */
+#footer{background:#261810;padding:48px 60px 28px}
+.ft-wrap{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px}
+.ft-logo-f{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.24em;color:#fff;display:block;margin-bottom:10px}
+.ft-logo-f span{color:var(--gold)}
+.ft-copy{font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.18);line-height:2;max-width:520px}
+.ft-policy{display:flex;gap:16px;margin-top:8px}
+.ft-policy a{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.1em;transition:color .3s}
+.ft-policy a:hover{color:rgba(255,255,255,.65)}
+
+/* ── FLOATING ── */
+#floatbar{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fl-btn{display:flex;align-items:center;gap:9px;padding:11px 18px 11px 13px;border-radius:40px;font-size:11px;letter-spacing:.1em;font-weight:300;white-space:nowrap;box-shadow:0 4px 18px rgba(61,43,31,.28);transition:transform .3s}
+.fl-btn:hover{transform:translateY(-3px)}
+.fl-btn svg{width:18px;height:18px;flex-shrink:0}
+.fl-kk{background:#FEE500;color:#3C1E1E}.fl-kk svg{fill:#3C1E1E;stroke:none}
+.fl-ph{background:var(--c4);color:#fff}.fl-ph svg{stroke:#fff;fill:none;stroke-width:1.5}
+.fl-top{width:42px;height:42px;border-radius:50%;cursor:pointer;background:rgba(61,43,31,.72);border:1px solid rgba(201,168,108,.25);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.fl-top:hover{background:var(--c4)}
+.fl-top svg{stroke:rgba(255,255,255,.6);fill:none;stroke-width:1.5;width:15px;height:15px}
+
+/* ── MOB NAV ── */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:850;background:#fff;border-top:1px solid var(--c2);padding:10px 0 14px}
+.mob-nav-inner{display:flex;justify-content:space-around;max-width:500px;margin:0 auto}
+.mob-item{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none}
+.mob-item svg{width:22px;height:22px;stroke:var(--tx3);fill:none;stroke-width:1.4}
+.mob-item span{font-size:10px;letter-spacing:.1em;color:var(--tx3)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  #nav{padding:14px 20px}.nav-tel{display:none}
+  .breadcrumb{padding:74px 20px 0}
+  .phil-hero{padding:52px 20px 68px}.phil-hero::after{display:none}
+  .stories-section{padding:68px 20px}
+  .story-card{grid-template-columns:1fr;direction:ltr}
+  .story-card:nth-child(even){direction:ltr}
+  .story-visual{min-height:260px}
+  .story-content{padding:44px 28px}
+  .values-section{padding:68px 20px}
+  .values-grid{grid-template-columns:1fr}
+  .quote-section{padding:68px 20px}
+  .identity-section{padding:56px 20px}
+  .identity-inner{grid-template-columns:1fr 1fr;border:none;gap:2px}
+  .id-item{border:1px solid var(--c2);border-right:1px solid var(--c2)}
+  .cta-section{padding:68px 20px}
+  #footer{padding:44px 20px 80px}
+  #floatbar{display:none}.mob-nav{display:block}
+}
+@media(max-width:600px){.identity-inner{grid-template-columns:1fr}}
+
+
+
+/* ════════════════════════════════
+   원앤온리 공통 스타일 최종 수정
+   ════════════════════════════════ */
+
+/* ── sib-card (수술정보 바, 다크배경) ── */
+.sib-card{
+  background:transparent!important;
+  border:none!important;
+  border-right:1px solid rgba(255,255,255,.09)!important;
+  padding:20px 14px!important;
+  cursor:default
+}
+.sib-card:last-child{border-right:none!important}
+.sib-ico{font-size:20px;margin-bottom:8px;display:block}
+.sib-lbl{
+  font-size:9px;letter-spacing:.32em;
+  color:var(--gold)!important;
+  margin-bottom:6px;display:block
+}
+.sib-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;color:#fff!important;
+  line-height:1.4;display:block
+}
+.sib-card:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.07)!important;
+  box-shadow:none!important
+}
+
+/* ── area-chip (다크배경 섹션 안) ── */
+.area-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px}
+.area-chip{
+  display:inline-flex!important;align-items:center;gap:8px;
+  padding:10px 22px!important;
+  background:rgba(255,255,255,.07)!important;
+  border:1px solid rgba(201,168,108,.32)!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:14px!important;letter-spacing:.12em!important;
+  color:rgba(255,255,255,.82)!important;
+  transition:background .3s,border-color .3s,color .3s;
+  cursor:default
+}
+.area-chip::before{
+  content:'';width:4px;height:4px;border-radius:50%;
+  background:var(--gold);flex-shrink:0
+}
+.area-chip:hover{
+  background:rgba(201,168,108,.14)!important;
+  border-color:var(--gold)!important;
+  color:#fff!important
+}
+
+/* ── lp-bar 강도 그래프 ── */
+.lp-bar-wrap{
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--c2)
+}
+.lp-col:last-child .lp-bar-wrap{border-top-color:rgba(255,255,255,.12)}
+.lp-bar-lbl{
+  font-size:9px;letter-spacing:.28em;
+  color:var(--tx3);margin-bottom:7px
+}
+.lp-col:last-child .lp-bar-lbl{color:rgba(255,255,255,.4)}
+.lp-bar-bg{
+  height:4px;background:var(--c2);
+  border-radius:2px;overflow:hidden;margin-bottom:5px
+}
+.lp-col:last-child .lp-bar-bg{background:rgba(255,255,255,.15)}
+.lp-bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--c4));
+  border-radius:2px;
+  transition:width 1.2s cubic-bezier(.22,1,.36,1)
+}
+.lp-col:last-child .lp-col:last-child .lp-bar-fill{
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt))
+}
+.lp-bar-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;color:var(--gold);letter-spacing:.08em
+}
+.lp-col:last-child .lp-bar-pct{color:var(--gold-lt)}
+
+/* ── lp-col hover ── */
+.lp-col{
+  position:relative!important;
+  border-top:3px solid transparent!important;
+  transition:border-color .35s,background .35s!important
+}
+.lp-col:hover{
+  background:var(--gold-pale)!important;
+  border-top-color:var(--gold)!important
+}
+.lp-col:last-child{background:var(--c6)!important}
+.lp-col:last-child:hover{
+  background:var(--c5)!important;
+  border-top-color:var(--gold)!important
+}
+.lp-age{color:var(--c4)!important;border-color:var(--c2)!important}
+.lp-col:last-child .lp-age{
+  color:rgba(255,255,255,.5)!important;
+  border-color:rgba(255,255,255,.12)!important
+}
+
+/* ── step-cell ── */
+.step-cell{
+  transition:transform .3s,background .3s,border-color .3s!important;
+  border:1px solid var(--c2)!important
+}
+.step-cell:hover{
+  transform:translateY(-4px)!important;
+  background:var(--gold-pale)!important;
+  border-color:var(--gold)!important
+}
+
+/* ── sys-card ── */
+.sys-card{
+  border:1px solid var(--c2)!important;
+  padding:32px 24px;background:#fff!important;
+  transition:transform .3s,border-color .3s,box-shadow .3s
+}
+.sys-card:hover{
+  transform:translateY(-4px)!important;
+  border-color:var(--gold)!important;
+  box-shadow:0 12px 32px rgba(92,61,40,.08)!important
+}
+
+/* ── rec-card ── */
+.rec-card{
+  background:#fff!important;border:1px solid var(--c2)!important;
+  padding:32px 24px;
+  transition:transform .3s,box-shadow .3s,border-color .3s
+}
+.rec-card:hover{
+  transform:translateY(-5px)!important;
+  box-shadow:0 16px 40px rgba(92,61,40,.1)!important;
+  border-color:var(--gold)!important
+}
+
+/* ── CTA 버튼 ── */
+.cta-btn-gold{
+  display:inline-block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;letter-spacing:.44em;
+  padding:16px 44px;
+  background:var(--gold)!important;
+  color:var(--c6)!important;
+  transition:background .3s,transform .2s,box-shadow .3s
+}
+.cta-btn-gold:hover{
+  background:var(--c6)!important;
+  color:var(--gold)!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 8px 24px rgba(61,43,31,.2)!important
+}
+.cta-btn-outline,.cta-btn-line{
+  display:inline-block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;letter-spacing:.44em;
+  padding:16px 44px;
+  border:1px solid var(--gold)!important;
+  color:var(--gold)!important;
+  transition:background .3s,color .3s
+}
+.cta-btn-outline:hover,.cta-btn-line:hover{
+  background:var(--gold)!important;
+  color:var(--c6)!important
+}
+
+/* ── vs-wrap ── */
+.vs-bad .vs-list li::before{content:'✗';position:absolute;left:0;color:#aaa;font-size:10px}
+.vs-good .vs-list li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700;font-size:11px}
+.vs-bad .vs-list li{color:var(--tx2)!important}
+.vs-good .vs-list li{color:rgba(255,255,255,.85)!important}
+
+/* ── 모바일 반응형 ── */
+@media(max-width:900px){
+  .sib-inner{grid-template-columns:repeat(3,1fr)!important}
+  .step-row,.step-grid{grid-template-columns:1fr 1fr!important}
+  .sys-row,.sys-grid{grid-template-columns:1fr 1fr!important}
+  .lp-row{grid-template-columns:repeat(3,1fr)!important}
+  .vs-wrap{grid-template-columns:1fr!important}
+  .rec-grid{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:600px){
+  .sib-inner{grid-template-columns:repeat(2,1fr)!important}
+  .step-row,.step-grid{grid-template-columns:1fr!important}
+  .sys-row,.sys-grid{grid-template-columns:1fr!important}
+  .lp-row{grid-template-columns:1fr 1fr!important}
+  .rec-grid{grid-template-columns:1fr!important}
+}
+
+
+/* ── rec-card 원래 스타일 복원 ── */
+.rec-card{
+  background:#fff!important;
+  padding:36px 28px!important;
+  border:none!important;
+  border-left:3px solid var(--gold)!important;
+  transition:transform .3s,box-shadow .3s
+}
+.rec-card:hover{
+  transform:translateY(-4px)!important;
+  box-shadow:0 12px 32px rgba(92,61,40,.1)!important
+}
+/* ── cta-btn-line: 다크 배경 위 ── */
+.cta-btn-line{
+  border:1px solid rgba(255,255,255,.35)!important;
+  color:rgba(255,255,255,.75)!important;
+  background:transparent!important;
+  transition:background .3s,border-color .3s,color .3s
+}
+.cta-btn-line:hover{
+  background:rgba(255,255,255,.1)!important;
+  border-color:rgba(255,255,255,.6)!important;
+  color:#fff!important
+}
+
+
+/* ══ FINAL DETAIL CSS ══ */
+
+/* step-cell 배경 번호 장식 */
+.step-cell{counter-increment:step-counter;overflow:hidden;position:relative}
+.step-cell::before{
+  content:attr(data-num);
+  position:absolute;right:-8px;bottom:-20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:100px;font-weight:300;line-height:1;
+  color:var(--c2);
+  pointer-events:none;z-index:0;
+  transition:color .4s,transform .4s;
+}
+.step-cell:hover::before{color:rgba(201,168,108,.25);transform:scale(1.05)}
+.step-cell > *{position:relative;z-index:1}
+
+/* rec-card 상단 골드라인 */
+.rec-card{position:relative;overflow:hidden}
+.rec-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.rec-card:hover::before{transform:scaleX(1)}
+.rec-n{transition:color .35s}
+.rec-card:hover .rec-n{color:var(--gold)!important}
+
+/* sys-card 왼쪽 골드라인 */
+.sys-card{position:relative;overflow:hidden}
+.sys-card::after{
+  content:'';position:absolute;
+  top:0;left:0;bottom:0;width:2px;
+  background:var(--gold);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.sys-card:hover::after{transform:scaleY(1)}
+
+/* hero-scroll 위치 보정 (page-hero 기준) */
+section.page-hero{position:relative}
+
+/* lp-items li 강화 */
+.lp-items li{
+  padding-left:12px;
+  position:relative;
+  transition:padding-left .2s;
+}
+.lp-items li::before{
+  content:'';
+  position:absolute;left:0;top:.75em;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gold);opacity:.7;
+  transition:opacity .2s;
+}
+.lp-col:hover .lp-items li::before{opacity:1}
+
+/* sib-card 하단 골드라인 */
+.sib-card{position:relative}
+.sib-card::after{
+  content:'';
+  position:absolute;bottom:0;left:50%;
+  width:0;height:1px;background:var(--gold);
+  transition:width .35s cubic-bezier(.22,1,.36,1),left .35s;
+}
+.sib-card:hover::after{width:60%;left:20%}
+
+</style>
+</head>
+<body>
+<nav id="nav">
+  <button class="nav-ham" id="navHam"><span></span><span></span><span></span></button>
+  <a href="index.html" class="nav-logo">ONE<span>&amp;</span>ONLY</a>
+  <div class="nav-right"><span class="nav-tel">02-000-0000</span><a href="index.html#consult" class="nav-cta">상담 예약</a></div>
+</nav>
+<div id="drawer-overlay"></div>
+<div id="drawer">
+  <div class="dr-header"><span class="dr-logo">ONE<span>&amp;</span>ONLY</span>
+    <button class="dr-close" id="drawerClose"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+  <div class="dr-body"><ul>
+                <li class="dr-item"><button class="dr-trigger">진료철학 &amp; 소개<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="philosophy.html">원앤온리 진료철학</a><a href="philosophy.html">1:1 맞춤진료</a><a href="philosophy.html">올바른 진료철학</a><a href="aftercare.html">체계적 사후관리</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">원장 소개<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="doctor.html">강현구 원장</a><a href="doctor.html">학력 및 경력</a><a href="doctor.html">SMAS 연구</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">병원 소개<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="interior.html">병원 둘러보기</a><a href="information.html">진료시간 &amp; 오시는 길</a><a href="aftercare.html">사후관리 프로그램</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">리프팅 수술<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="lifting-full.html">안면거상 (Full Lifting)</a><a href="lifting-mini.html">미니 리프팅</a><a href="lifting-endo.html">내시경 이마거상</a><a href="lifting-revision.html">리프팅 재수술</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">퍼스널 리프팅<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="personal-cheek.html">볼라인 리프팅 (중안면거상)</a><a href="personal-vline.html">V라인 리프팅 (전안면거상)</a><a href="personal-chin.html">이중턱 리프팅</a><a href="personal-contouring.html">컨투어링 지방이식</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">1Day 리프팅<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="oneday-thread.html">실 리프팅</a><a href="oneday-laser.html">레이저 리프팅</a><a href="oneday-injection.html">주사 리프팅</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">동안 눈 리프팅<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="eye-brow.html">눈썹하거상</a><a href="eye-upper.html">상안검 수술</a><a href="eye-lower.html">하안검·지방재배치</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">전후사진<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="gallery.html">안면거상 전후</a><a href="gallery.html">눈 수술 전후</a><a href="gallery.html">전체 케이스</a></div></li>
+      <li class="dr-item"><button class="dr-trigger">커뮤니티<span class="dr-chevron"><svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span></button><div class="dr-sub"><a href="#youtube">원앤온리 TV</a><a href="index.html#consult">온라인 상담</a><a href="information.html">오시는 길</a></div></li>
+    
+    
+  </ul></div>
+  <div class="dr-footer"><span class="dr-tel">02-000-0000</span>
+    <div class="dr-btns"><a href="#" class="dr-btn dr-btn-kk">카카오 상담</a><a href="#" class="dr-btn dr-btn-nv">네이버 예약</a></div></div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  <a href="index.html">홈</a><span class="breadcrumb-sep">›</span>
+  <span>브랜드 아이덴티티 &amp; 진료철학</span>
+</div></div>
+
+<!-- ① HERO ─ 브랜드 슬로건 -->
+<section class="phil-hero">
+  <div class="phil-hero-inner">
+    <div class="hero-tag" data-sr="up">Brand Identity &amp; Philosophy</div>
+    <h1 data-sr="up" data-delay="1">ONE &amp; ONLY Plastic Surgery</h1>
+    <p class="slogan" data-sr="up" data-delay="2">
+      당신이라는 <em>유일함,</em><br>
+      그 본연의 빛을 되찾는 곳.
+    </p>
+    <div class="keyword-row" data-sr="up" data-delay="3">
+      <span class="keyword">Uniqueness · 유일성</span>
+      <span class="keyword">Restoration · 복원</span>
+      <span class="keyword">Precision · 정교함</span>
+    </div>
+  </div>
+<div class="hero-scroll"><span class="hero-scroll-txt">SCROLL</span><div class="hero-scroll-line"></div></div></section>
+
+<!-- ② 3가지 브랜드 스토리 -->
+<section class="stories-section">
+  <div class="stories-inner">
+    <div class="stories-header" data-sr="up">
+      <div class="eyebrow">Our Brand Story</div>
+      <h2>원앤온리가 전하는<br><em>세 가지 이야기</em></h2>
+    </div>
+
+    <!-- Story 01: 감성형 -->
+    <div class="story-card" data-sr="up">
+      <div class="story-visual">
+        <div class="story-visual-bg"></div>
+        <div class="story-visual-glow"></div>
+        <div class="story-visual-tag">Emotional Story</div>
+        <div class="story-visual-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+        </div>
+        <div class="story-visual-num">01</div>
+      </div>
+      <div class="story-content">
+        <div class="s-tag">감성형 · Emotional</div>
+        <h3>세상에 단 하나뿐인 당신,<br>가장 찬란했던 <em>'그때'</em>로</h3>
+        <p class="story-quote">누구와 닮은 얼굴이 아닌, 가장 나다운 아름다움을 찾고 계신가요?<br><br>30대의 생기, 40대의 우아함, 50대의 기품...<br>세월의 흐름 속에 잠시 가려진 당신만의 유일한(Only) 아름다움을<br>원앤온리 성형외과가 다시 깨워드립니다.<br><br>100평의 프라이빗한 공간에서 오직 당신 한 사람만을 위한 정교한 리프팅 디자인이 시작됩니다.<br>유행을 쫓는 아름다움이 아닌, 시간이 흘러도 변치 않는 당신의 'One &amp; Only' 가치를 약속합니다.</p>
+        <div class="story-keyword">
+          <span class="sk">Uniqueness</span>
+          <span class="sk">본연의 아름다움</span>
+          <span class="sk">시간을 되돌리다</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 02: 신뢰형 -->
+    <div class="story-card" data-sr="up">
+      <div class="story-visual">
+        <div class="story-visual-bg"></div>
+        <div class="story-visual-glow"></div>
+        <div class="story-visual-tag">Trust Story</div>
+        <div class="story-visual-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <div class="story-visual-num">02</div>
+      </div>
+      <div class="story-content">
+        <div class="s-tag">신뢰형 · Trust</div>
+        <h3>0.1mm의 오차도 허용하지 않는,<br>단 하나의 <em>완결성</em></h3>
+        <p class="story-quote">성형은 찍어내는 결과물이 되어서는 안 됩니다.<br>사람마다 다른 근육의 깊이, 피부의 탄력, 눈매의 각도까지 고려한 단 하나의 맞춤형 설계가 필요합니다.<br><br>원앤온리 성형외과는 수천 건의 리프팅과 눈 성형 경험을 바탕으로 당신의 얼굴에 가장 최적화된 '단 하나의 정답'을 제시합니다.<br><br>과함은 덜어내고 부족함은 채우는 진심어린 진료, 원앤온리가 추구하는 의료의 본질입니다.</p>
+        <div class="story-keyword">
+          <span class="sk">Precision</span>
+          <span class="sk">맞춤형 설계</span>
+          <span class="sk">의료의 본질</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 03: 공간형 -->
+    <div class="story-card" data-sr="up">
+      <div class="story-visual">
+        <div class="story-visual-bg"></div>
+        <div class="story-visual-glow"></div>
+        <div class="story-visual-tag">Space Story</div>
+        <div class="story-visual-icon">
+          <svg viewBox="0 0 24 24"><path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+        </div>
+        <div class="story-visual-num">03</div>
+      </div>
+      <div class="story-content">
+        <div class="s-tag">공간형 · Space</div>
+        <h3>당신의 품격이 완성되는 곳,<br><em>ONE &amp; ONLY</em> Private Care</h3>
+        <p class="story-quote">번잡한 대기실, 짧은 상담, 똑같은 시술...<br>이제 당신의 소중한 시간을 그런 곳에 맡기지 마세요.<br><br>100평 규모의 압도적인 공간 전체를 당신의 프라이버시를 위해 설계했습니다.<br><br>상담부터 회복까지 타인의 시선에서 자유로운 독립된 동선, 그리고 원장님이 직접 집도하는 1:1 전담 시스템.<br>원앤온리 성형외과는 단순한 병원을 넘어, 당신의 아름다움이 존중받는 단 하나의 안식처가 될 것입니다.</p>
+        <div class="story-keyword">
+          <span class="sk">Restoration</span>
+          <span class="sk">100평 프라이빗</span>
+          <span class="sk">1:1 전담 시스템</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ VALUES GRID -->
+<section class="values-section">
+  <div class="values-inner">
+    <div class="values-header" data-sr="left">
+      <div class="eyebrow">Our Core Values</div>
+      <h2>원앤온리가<br><em>지키는 여섯 가지</em></h2>
+    </div>
+    <div class="values-grid">
+      <div class="val-card" data-sr="up" data-delay="1">
+        <div class="val-num">01</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg></div>
+        <h3>1:1 대표원장 전담</h3>
+        <p>상담부터 수술, 사후관리까지 모든 과정을 강현구 원장이 직접 담당합니다. 대리 수술은 절대 없습니다.</p>
+      </div>
+      <div class="val-card" data-sr="up" data-delay="2">
+        <div class="val-num">02</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <h3>올바른 진료 권고</h3>
+        <p>필요하지 않은 시술은 권하지 않습니다. 과잉 진료보다 적절한 진료가 환자에게 더 좋습니다.</p>
+      </div>
+      <div class="val-card" data-sr="up" data-delay="3">
+        <div class="val-num">03</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg></div>
+        <h3>투명한 소통</h3>
+        <p>수술 전 충분한 설명, 수술 후 솔직한 경과 공유. 환자가 알아야 할 모든 것을 공개합니다.</p>
+      </div>
+      <div class="val-card" data-sr="up" data-delay="4">
+        <div class="val-num">04</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg></div>
+        <h3>자연스러운 결과</h3>
+        <p>수술 흔적보다 자연스러운 아름다움을 추구합니다. 티 나는 수술이 아닌, 본연의 아름다움을 살립니다.</p>
+      </div>
+      <div class="val-card" data-sr="up" data-delay="5">
+        <div class="val-num">05</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg></div>
+        <h3>체계적 사후관리</h3>
+        <p>수술로 끝이 아닙니다. 회복 과정 전반에 걸쳐 체계적으로 관리해 최상의 결과를 만들어냅니다.</p>
+      </div>
+      <div class="val-card" data-sr="up" data-delay="6">
+        <div class="val-num">06</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg></div>
+        <h3>100평 프라이빗 공간</h3>
+        <p>타인의 시선에서 자유로운 독립 동선. 압도적인 100평 공간 전체가 오직 당신을 위해 설계되었습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 원장 철학 인용 -->
+<section class="quote-section">
+  <div class="quote-inner">
+    <div class="q-eyebrow" data-sr="scale">Doctor's Message</div>
+    <p class="q-text" data-sr="up" data-delay="1">
+      "수술은 기술이지만,<br>
+      결과는 <em>철학에서</em> 나옵니다."
+    </p>
+    <div class="q-divider" data-sr="scale" data-delay="2"></div>
+    <p class="q-sub" data-sr="up" data-delay="3">
+      누구와 닮은 얼굴이 아닌, 가장 나다운 아름다움.<br>
+      원앤온리 성형외과는 그 유일한 가치를 찾아드리기 위해<br>
+      오늘도 0.1mm의 오차 없이 고민합니다.
+    </p>
+    <p class="q-sign" data-sr="up" data-delay="4">강현구 · ONE &amp; ONLY Plastic Surgery</p>
+  </div>
+</section>
+
+<!-- ⑤ 브랜드 수치 -->
+<section class="identity-section">
+  <div class="identity-inner">
+    <div class="id-item" data-sr="up" data-delay="1">
+      <div class="id-val">100<sup>평</sup></div>
+      <span class="id-unit">Private Space</span>
+      <p class="id-desc">압도적인 프라이빗 공간<br>오직 당신만을 위해</p>
+    </div>
+    <div class="id-item" data-sr="up" data-delay="2">
+      <div class="id-val">1<sup>:1</sup></div>
+      <span class="id-unit">Dedicated System</span>
+      <p class="id-desc">대표원장 직접 전담<br>처음부터 끝까지</p>
+    </div>
+    <div class="id-item" data-sr="up" data-delay="3">
+      <div class="id-val">0<sup>건</sup></div>
+      <span class="id-unit">Proxy Surgery</span>
+      <p class="id-desc">대리 수술 제로<br>원장이 직접 집도</p>
+    </div>
+    <div class="id-item" data-sr="up" data-delay="4">
+      <div class="id-val">∞</div>
+      <span class="id-unit">Your Uniqueness</span>
+      <p class="id-desc">세상에 단 하나뿐인<br>당신의 아름다움</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ CTA -->
+
+<!-- ══ 원앤온리가 지향하는 아름다움 ══ -->
+<section style="padding:96px 60px;background:var(--c1)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px" data-sr="up">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.44em;color:var(--gold);margin-bottom:16px">Beauty of ONE &amp; ONLY</div>
+      <h2 style="font-family:'Noto Serif KR',serif;font-size:clamp(24px,2.8vw,36px);font-weight:400;color:var(--c6)">원앤온리가 지향하는<br><em style="font-style:italic">아름다움</em></h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px">
+
+      <div style="background:var(--c0);padding:44px 28px 38px;position:relative;overflow:hidden;transition:background .45s,transform .4s;cursor:default" data-sr="up" data-delay="1"
+           onmouseenter="this.style.background='var(--c5)';this.style.transform='translateY(-8px)';this.querySelectorAll('h3,p').forEach(function(el){el.style.color='#fff'})"
+           onmouseleave="this.style.background='var(--c0)';this.style.transform='';this.querySelectorAll('h3,p').forEach(function(el){el.style.color=''})">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.32em;color:var(--gold);margin-bottom:20px;display:block">POINT 01</div>
+        <div style="font-size:32px;margin-bottom:16px">🌿</div>
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:500;color:var(--c6);margin-bottom:12px;transition:color .4s">자연스러운 나</h3>
+        <p style="font-size:12px;line-height:2;color:var(--tx2);transition:color .4s">인증된 재료만을 사용하여 본연의 자연스러운 아름다움을 극대화하는 방식을 추구합니다.</p>
+      </div>
+
+      <div style="background:var(--c0);padding:44px 28px 38px;position:relative;overflow:hidden;transition:background .45s,transform .4s;cursor:default" data-sr="up" data-delay="2"
+           onmouseenter="this.style.background='var(--c5)';this.style.transform='translateY(-8px)';this.querySelectorAll('h3,p').forEach(function(el){el.style.color='#fff'})"
+           onmouseleave="this.style.background='var(--c0)';this.style.transform='';this.querySelectorAll('h3,p').forEach(function(el){el.style.color=''})">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.32em;color:var(--gold);margin-bottom:20px;display:block">POINT 02</div>
+        <div style="font-size:32px;margin-bottom:16px">✨</div>
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:500;color:var(--c6);margin-bottom:12px;transition:color .4s">빛나는 나</h3>
+        <p style="font-size:12px;line-height:2;color:var(--tx2);transition:color .4s">원장님과의 충분한 상담을 통해 1:1 맞춤 디자인으로 각자에게 맞는 빛나는 아름다움을 선사합니다.</p>
+      </div>
+
+      <div style="background:var(--c0);padding:44px 28px 38px;position:relative;overflow:hidden;transition:background .45s,transform .4s;cursor:default" data-sr="up" data-delay="3"
+           onmouseenter="this.style.background='var(--c5)';this.style.transform='translateY(-8px)';this.querySelectorAll('h3,p').forEach(function(el){el.style.color='#fff'})"
+           onmouseleave="this.style.background='var(--c0)';this.style.transform='';this.querySelectorAll('h3,p').forEach(function(el){el.style.color=''})">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.32em;color:var(--gold);margin-bottom:20px;display:block">POINT 03</div>
+        <div style="font-size:32px;margin-bottom:16px">🌸</div>
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:500;color:var(--c6);margin-bottom:12px;transition:color .4s">아름다운 나</h3>
+        <p style="font-size:12px;line-height:2;color:var(--tx2);transition:color .4s">체계적인 사후관리 프로그램을 통해 순간이 아닌 오래 지속되는 아름다움을 추구합니다.</p>
+      </div>
+
+      <div style="background:var(--c0);padding:44px 28px 38px;position:relative;overflow:hidden;transition:background .45s,transform .4s;cursor:default" data-sr="up" data-delay="4"
+           onmouseenter="this.style.background='var(--c5)';this.style.transform='translateY(-8px)';this.querySelectorAll('h3,p').forEach(function(el){el.style.color='#fff'})"
+           onmouseleave="this.style.background='var(--c0)';this.style.transform='';this.querySelectorAll('h3,p').forEach(function(el){el.style.color=''})">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.32em;color:var(--gold);margin-bottom:20px;display:block">POINT 04</div>
+        <div style="font-size:32px;margin-bottom:16px">💛</div>
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:500;color:var(--c6);margin-bottom:12px;transition:color .4s">행복한 나</h3>
+        <p style="font-size:12px;line-height:2;color:var(--tx2);transition:color .4s">이곳에서의 경험이 행복한 에너지로 변환되도록, 당신의 감정까지 세심하게 집중합니다.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ "Do what you wanna do" 전환 배너 ══ -->
+<section style="padding:80px 60px;background:var(--c6);text-align:center">
+  <div style="max-width:900px;margin:0 auto" data-sr="up">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.8vw,36px);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);letter-spacing:.04em;line-height:1.7;margin-bottom:24px">
+      "Do what <em style="color:var(--gold)">you wanna do</em><br>Be what <em style="color:var(--gold)">you wanna be</em>"
+    </p>
+    <p style="font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.5);margin-bottom:36px">더 나은 모습을 만날 수 있도록 이끌어드리겠습니다. 무한한 아름다움이 시작되는 곳, 원앤온리와 함께하세요.</p>
+    <div style="width:40px;height:1px;background:var(--gold);margin:0 auto"></div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-eyebrow" data-sr="up">Begin Your Journey</div>
+    <h2 data-sr="up" data-delay="1">
+      당신의 <em>유일한 아름다움</em>을<br>
+      지금 찾아보세요.
+    </h2>
+    <p data-sr="up" data-delay="2">강현구 원장이 직접 상담합니다.</p>
+    <div class="cta-btns" data-sr="up" data-delay="3">
+      <a href="index.html#consult" class="cta-btn-f">상담 예약하기</a>
+      <a href="doctor.html" class="cta-btn-o">원장 소개 보기</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 원앤온리 브랜드 CTA 배너 ══ -->
+<section style="padding:72px 60px;background:var(--c6);text-align:center">
+  <div style="max-width:800px;margin:0 auto" data-sr="up">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.44em;color:var(--gold);margin-bottom:18px">당신이라는 유일함, 그 본연의 빛을 되찾는 곳.</div>
+    <h2 style="font-family:'Noto Serif KR',serif;font-size:clamp(20px,2.6vw,32px);font-weight:400;color:#fff;margin-bottom:12px">감춰져 있던 본연의 빛을 찾아주는<br><em style="font-style:italic;color:var(--gold)">원앤온리</em>와 함께해 보세요.</h2>
+    <p style="font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.45);margin-bottom:36px">ONE &amp; ONLY Plastic Surgery · Gangnam, Seoul</p>
+    <a href="index.html#consult" style="display:inline-block;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.44em;color:var(--gold);border:1px solid rgba(201,168,108,.4);padding:14px 40px;transition:background .3s,color .3s" onmouseenter="this.style.background='var(--gold)';this.style.color='var(--c6)'" onmouseleave="this.style.background='';this.style.color='var(--gold)'">CONSULTATION</a>
+  </div>
+</section>
+
+<footer id="footer"><div class="ft-wrap">
+  <div><a href="index.html" class="ft-logo-f">ONE<span>&amp;</span>ONLY</a>
+  <p class="ft-copy">상호명: 원앤온리 성형외과의원 | 대표원장: 강현구<br>주소: 서울특별시 강남구 (2025.07 개원 예정) | 대표번호: 02-000-0000<br>© 2025 ONE &amp; ONLY PLASTIC SURGERY. All Rights Reserved.</p>
+  <div class="ft-policy"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">비급여 항목</a></div></div>
+</div></footer>
+<div id="floatbar">
+  <a href="#" class="fl-btn fl-kk"><svg viewBox="0 0 24 24"><path d="M12 3C6.477 3 2 6.477 2 11c0 2.9 1.636 5.453 4.1 6.998L5 21l4.2-2.1C9.77 19 10.87 19.15 12 19c5.523 0 10-3.477 10-8s-4.477-8-10-8z"/></svg>카카오 상담</a>
+  <a href="tel:020000000" class="fl-btn fl-ph"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>전화 문의</a>
+  <div class="fl-top" id="toTop"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg></div>
+</div>
+<nav class="mob-nav"><div class="mob-nav-inner">
+  <a href="tel:020000000" class="mob-item"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg><span>전화상담</span></a>
+  <a href="#" class="mob-item"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z"/></svg><span>카톡상담</span></a>
+  <a href="#" class="mob-item"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg><span>네이버예약</span></a>
+  <a href="gallery.html" class="mob-item"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg><span>전후사진</span></a>
+  <a href="index.html#location" class="mob-item"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg><span>오시는길</span></a>
+</div></nav>
+<script>(function(){
+var ham=document.getElementById('navHam'),dr=document.getElementById('drawer'),
+    ov=document.getElementById('drawer-overlay'),cl=document.getElementById('drawerClose');
+function openD(){ham.classList.add('open');dr.classList.add('on');ov.classList.add('on');document.body.style.overflow='hidden';}
+function closeD(){ham.classList.remove('open');dr.classList.remove('on');ov.classList.remove('on');document.body.style.overflow='';}
+if(ham)ham.addEventListener('click',function(){dr.classList.contains('on')?closeD():openD();});
+if(cl)cl.addEventListener('click',closeD);
+if(ov)ov.addEventListener('click',closeD);
+document.querySelectorAll('.dr-trigger').forEach(function(b){
+  b.addEventListener('click',function(){
+    var it=b.parentElement,op=it.classList.contains('open');
+    document.querySelectorAll('.dr-item').forEach(function(e){e.classList.remove('open');});
+    if(!op)it.classList.add('open');
+  });
+});
+document.querySelectorAll('.dr-sub a').forEach(function(a){a.addEventListener('click',closeD);});
+var cur=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.dr-sub a').forEach(function(a){if(a.getAttribute('href')===cur)a.classList.add('active');});
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-sr]').forEach(function(el){obs.observe(el);});
+var tt=document.getElementById('toTop');
+if(tt)tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();</script>
+</body>
+</html>
